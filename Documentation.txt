@@ -1,0 +1,67 @@
+ Objective - 
+    The objective of this project is to create an interactive power Bi Dashboard that provides insights into the performance of team accross IPL Seasons from 2008 to 2025.
+
+Business Requirements :-
+Primiary KPIs-
+    The key business quirement is to enable user to select any season using a slicer, filter and instently view.
+    1) The winner team of the selected season along with its dynamically displayed team logo
+    2) The Runner-Up Team of the selected season along with its dynamically displayed team logo.
+
+Secondary KPIs-
+    1) Total Sixes
+    2) Total Fours
+    3) Total Matches Played
+    4) Total Teams Participated
+    5) Total centuries 
+    6) Total half-centuries
+    7) Total Venues used
+
+A key business is requrement to select any season using the slicer/filter and instanly view 
+1) Orange Cap Stats
+    * orange cap holder name
+    * Total runs inthe season
+    * team name - The player of the represent
+    * platyer image - Dynamically Rendered
+
+2) Purpal Cap Stats
+    * Purpal cap holder name
+    * Total runs Scored in the season
+    * Team name - the player represent
+    * platyer image - Dynamically Rendered
+
+3) Total Fors in the Seasons
+    * Purpal cap holder name
+    * Total runs Scored in the season
+    * Team name - the player represent
+    * platyer image - Dynamically Rendered
+
+4) Total Fours in the Seasons
+    * Purpal cap holder name
+    * Total runs Scored in the season
+    * Team name - the player represent
+    * platyer image - Dynamically Rendered
+
+
+Points Table :- 
+1) Logo 
+2) Team Name
+3) Mathes Played 
+4) Won
+5) Lost 
+6) No result
+7) Tie 
+8) Total Points 
+
+
+Season Winner = 
+
+VAR SelectedSeason = SELECTEDVALUE(ipl)
+
+VAR FinalMatchDate = CALCULATE(MAX(IP)),
+                        ip = SelectedSeason
+
+VAR FinalMatchWinner = CALCULATE(MAX(ip),
+                        ip = SelectedSeason,
+                        ip = FinalMatchDate)
+
+RETURN FinalMatchWinner
